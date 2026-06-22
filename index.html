@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Sky Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-page">
+
+    <div class="login-box">
+
+        <h1>Ana Sky Pro</h1>
+        <p>Credit & Debit Management</p>
+
+        <input type="text" id="username" placeholder="Username">
+
+        <input type="password"
+        id="password"
+        placeholder="Password"
+        onkeypress="if(event.key==='Enter') login()">
+
+        <button onclick="login()">Login</button>
+
+    </div>
+
+</div>
+
+<!-- MAIN APP -->
+
+<div id="mainApp" style="display:none;">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>Ana Sky</h2>
+
+        <ul>
+            <li>🏠 Dashboard</li>
+            <li>📋 All Entries</li>
+            <li>📊 Reports</li>
+            <li>💾 Backup</li>
+        </ul>
+
+        <button class="logout-btn"
+        onclick="logout()">
+        Logout
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="content">
+
+        <div class="header">
+
+            <h1>Ana Sky Dashboard</h1>
+
+        </div>
+
+        <!-- ENTRY FORM -->
+
+        <div class="form-box">
+
+            <input type="date" id="date">
+
+            <input
+            type="text"
+            id="name"
+            placeholder="Customer Name">
+
+            <input
+            type="text"
+            id="purpose"
+            placeholder="Purpose">
+
+            <input
+            type="number"
+            id="amount"
+            placeholder="Amount">
+
+            <!-- NEW PAYMENT OPTION -->
+
+            <select id="paymentMethod">
+
+                <option value="Cash">Cash</option>
+                <option value="PhonePe">PhonePe</option>
+                <option value="Google Pay">Google Pay</option>
+                <option value="Paytm">Paytm</option>
+                <option value="UPI">UPI</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cheque">Cheque</option>
+                <option value="Card">Card</option>
+
+            </select>
+
+            <select id="type">
+
+                <option value="Credit">
+                    Credit
+                </option>
+
+                <option value="Debit">
+                    Debit
+                </option>
+
+            </select>
+
+            <button onclick="addEntry()">
+                Save
+            </button>
+
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="cards">
+
+            <div class="card credit">
+
+                <h3>Total Credit</h3>
+
+                <h2 id="credit">
+                    ₹0
+                </h2>
+
+            </div>
+
+            <div class="card debit">
+
+                <h3>Total Debit</h3>
+
+                <h2 id="debit">
+                    ₹0
+                </h2>
+
+            </div>
+
+            <div class="card balance">
+
+                <h3>Balance</h3>
+
+                <h2 id="balance">
+                    ₹0
+                </h2>
+
+            </div>
+
+            <div class="card total">
+
+                <h3>Total Entries</h3>
+
+                <h2 id="totalEntries">
+                    0
+                </h2>
+
+            </div>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <input
+        type="text"
+        id="search"
+        placeholder="Search Customer..."
+        class="search"
+        onkeyup="renderData()">
+
+        <!-- ACTIONS -->
+
+        <div class="actions">
+
+            <button onclick="exportExcel()">
+                Excel Export
+            </button>
+
+            <button onclick="window.print()">
+                PDF Print
+            </button>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Date</th>
+
+                <th>Customer</th>
+
+                <th>Purpose</th>
+
+                <th>Amount</th>
+
+                <th>Payment</th>
+
+                <th>Type</th>
+
+                <th>Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody id="list">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
